@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atharva's Trending Date Link 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .heart-icon {
+            font-size: 40px;
+            animation: heartBeat 1.5s infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+        }
+
+        /* Step 1: Date Selection */
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .step-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .date-picker {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .date-input {
+            padding: 15px;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .date-input:hover {
+            border-color: #764ba2;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .date-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 5px 20px rgba(118, 75, 162, 0.5);
+        }
+
+        /* Step 2: Phone Number Validation */
+        .phone-container {
+            text-align: center;
+        }
+
+        .phone-message {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .phone-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+            position: relative;
+            height: 100px;
+        }
+
+        .phone-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: absolute;
+        }
+
+        .no-btn {
+            background: #ff6b6b;
+            color: white;
+            left: 20px;
+            top: 20px;
+        }
+
+        .no-btn:hover {
+            transform: translate(150px, -80px);
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            right: 20px;
+            top: 20px;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Step 3: Location Selection */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .location-card {
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        .location-card:hover {
+            border-color: #667eea;
+            background: #f0f0ff;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .location-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .location-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .location-card.selected {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            transform: scale(1.05);
+        }
+
+        /* Step 4: Food Selection */
+        .food-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .food-card {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        .food-card:hover {
+            border-color: #667eea;
+            background: #f0f0ff;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .food-image {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .food-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .food-card.selected {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            transform: scale(1.05);
+        }
+
+        /* Step 5: Final Confirmation */
+        .final-message {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .final-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 0.8s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .final-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .final-details {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .detail-item {
+            margin: 10px 0;
+            font-weight: 500;
+        }
+
+        .detail-label {
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .atharva-credit {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .location-grid, .food-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="header">
+            <div class="heart-icon">💕</div>
+            <div class="title">Atharva's Trending Date</div>
+            <div class="subtitle">Plan the perfect date moment!</div>
+        </div>
+
+        <!-- Step 1: Date Selection -->
+        <div class="step active" id="step1">
+            <div class="step-title">📅 Pick a Date</div>
+            <div class="date-picker">
+                <input type="date" id="dateInput" class="date-input" required>
+                <button class="btn btn-primary" onclick="nextStep(2)">Continue 💕</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Phone Number Validation -->
+        <div class="step" id="step2">
+            <div class="step-title">📱 Is this your actual number?</div>
+            <div class="phone-container">
+                <p class="phone-message">Click on the correct button (hint: only one works!) 😉</p>
+                <div class="phone-buttons">
+                    <button class="phone-btn no-btn" id="noBtn">No ❌</button>
+                    <button class="phone-btn yes-btn" onclick="nextStep(3)">Yes ✅</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Location Selection -->
+        <div class="step" id="step3">
+            <div class="step-title">📍 Where do you want to go?</div>
+            <div class="location-grid">
+                <div class="location-card" onclick="selectLocation(this, 'movie')">
+                    <div class="location-icon">🎬</div>
+                    <div class="location-name">Movie</div>
+                </div>
+                <div class="location-card" onclick="selectLocation(this, 'bike')">
+                    <div class="location-icon">🏍️</div>
+                    <div class="location-name">Bike Ride</div>
+                </div>
+                <div class="location-card" onclick="selectLocation(this, 'beach')">
+                    <div class="location-icon">🏖️</div>
+                    <div class="location-name">Beach</div>
+                </div>
+                <div class="location-card" onclick="selectLocation(this, 'cafe')">
+                    <div class="location-icon">☕</div>
+                    <div class="location-name">Cafe</div>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="nextStep(4)" disabled id="locationBtn">Continue 💕</button>
+        </div>
+
+        <!-- Step 4: Food Selection -->
+        <div class="step" id="step4">
+            <div class="step-title">🍽️ What will you eat?</div>
+            <div class="food-grid">
+                <div class="food-card" onclick="selectFood(this, 'biryani')">
+                    <div class="food-image">🍛</div>
+                    <div class="food-name">Biryani</div>
+                </div>
+                <div class="food-card" onclick="selectFood(this, 'noodles')">
+                    <div class="food-image">🍜</div>
+                    <div class="food-name">Noodles</div>
+                </div>
+                <div class="food-card" onclick="selectFood(this, 'pasta')">
+                    <div class="food-image">🍝</div>
+                    <div class="food-name">Pasta</div>
+                </div>
+                <div class="food-card" onclick="selectFood(this, 'vadapav')">
+                    <div class="food-image">🥔</div>
+                    <div class="food-name">Vada Pav</div>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="nextStep(5)" disabled id="foodBtn">Finish Planning 💕</button>
+        </div>
+
+        <!-- Step 5: Final Confirmation -->
+        <div class="step" id="step5">
+            <div class="final-message">
+                <div class="final-emoji">🎉</div>
+                <div class="final-text">Your Date Plan is Ready!</div>
+                <div class="final-details">
+                    <div class="detail-item"><span class="detail-label">📅 Date:</span> <span id="finalDate"></span></div>
+                    <div class="detail-item"><span class="detail-label">📍 Location:</span> <span id="finalLocation"></span></div>
+                    <div class="detail-item"><span class="detail-label">🍽️ Food:</span> <span id="finalFood"></span></div>
+                </div>
+                <p style="color: #666; margin-bottom: 20px; font-size: 14px;">
+                    ✨ Created by <strong>Atharva</strong> with 💕 for you!
+                </p>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="resetForm()">Start Over 🔄</button>
+                    <button class="btn btn-primary" onclick="sharePlan()">Share Plan 📤</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="atharva-credit">~ Crafted with love by Atharva 💕 ~</div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let selectedLocation = null;
+        let selectedFood = null;
+        const maxSteps = 5;
+
+        function updateProgress() {
+            const progress = (currentStep / maxSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            currentStep = step;
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function nextStep(step) {
+            if (step === 3) {
+                const dateInput = document.getElementById('dateInput').value;
+                if (!dateInput) {
+                    alert('Please select a date! 📅');
+                    return;
+                }
+            }
+            showStep(step);
+        }
+
+        // Crazy "No" button behavior
+        document.getElementById('noBtn').addEventListener('mouseover', function() {
+            const randomX = Math.random() * 200 - 100;
+            const randomY = Math.random() * 200 - 100;
+            this.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        function selectLocation(element, location) {
+            document.querySelectorAll('.location-card').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedLocation = location;
+            document.getElementById('locationBtn').disabled = false;
+        }
+
+        function selectFood(element, food) {
+            document.querySelectorAll('.food-card').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedFood = food;
+            document.getElementById('foodBtn').disabled = false;
+        }
+
+        function getLocationName(loc) {
+            const locations = {
+                'movie': '🎬 Movie',
+                'bike': '🏍️ Bike Ride',
+                'beach': '🏖️ Beach',
+                'cafe': '☕ Cafe'
+            };
+            return locations[loc];
+        }
+
+        function getFoodName(food) {
+            const foods = {
+                'biryani': '🍛 Biryani',
+                'noodles': '🍜 Noodles',
+                'pasta': '🍝 Pasta',
+                'vadapav': '🥔 Vada Pav'
+            };
+            return foods[food];
+        }
+
+        function formatDate(dateString) {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Override next to step 5 to populate final details
+        const originalShowStep = showStep;
+        function showStep(step) {
+            if (step === 5) {
+                document.getElementById('finalDate').textContent = formatDate(document.getElementById('dateInput').value);
+                document.getElementById('finalLocation').textContent = getLocationName(selectedLocation);
+                document.getElementById('finalFood').textContent = getFoodName(selectedFood);
+            }
+            originalShowStep(step);
+        }
+
+        function resetForm() {
+            document.getElementById('dateInput').value = '';
+            selectedLocation = null;
+            selectedFood = null;
+            document.querySelectorAll('.location-card').forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll('.food-card').forEach(el => el.classList.remove('selected'));
+            document.getElementById('locationBtn').disabled = true;
+            document.getElementById('foodBtn').disabled = true;
+            showStep(1);
+        }
+
+        function sharePlan() {
+            const date = formatDate(document.getElementById('dateInput').value);
+            const location = getLocationName(selectedLocation);
+            const food = getFoodName(selectedFood);
+            const text = `Check out my date plan created by Atharva! 💕\nDate: ${date}\nLocation: ${location}\nFood: ${food}\n\n🎉 Plan your own here! 🎉`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: "Atharva's Date Plan",
+                    text: text
+                });
+            } else {
+                alert(text);
+            }
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
